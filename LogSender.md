@@ -15,7 +15,7 @@ protected override void CollateFiles(ZipOutputStream outputStream) {
 	SendString(outputStream, "sender.txt", string.format("{0}\r\n{1}", User.Name, User.Email));
 	// Send the log files from the last 2 weeks.
 	DateTime cutoff = DateTime.Today.AddDays(-14);
-	foreach (var file in DirectoryInfo(logFileLocation).GetFiles("*.log").Where(f => f.LastWriteTime > cutoff)) {
+	foreach (var file in new DirectoryInfo(logFileLocation).GetFiles("*.log").Where(f => f.LastWriteTime > cutoff)) {
 		SendFile(outputStream, file.FullName);
 	}
 	// Send a stream of data maintained by the application.
