@@ -17,7 +17,7 @@ Daily logs are probably the most useful for most applications, although the bare
 
 This is an example of how to create and initialise a daily log file:
 ```C#
-string logFolder = Path.Combine(Environment.GetFolderPathEnvironment.SpecialFolder.ApplicationData),
+string logFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
     Path.GetFileNameWithoutExtension(Application.ExecutablePath), "Logs");
 if (!Directory.Exists(logFolder)) Directory.CreateDirectory(logFolder);
 LogFile logFile = LogFile.CreateDailyLog(logFolder);
