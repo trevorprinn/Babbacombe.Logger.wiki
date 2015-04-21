@@ -5,7 +5,7 @@ The Babbacombe Logger is a .net 4.5 dll containing a set of classes useful for t
 1. **Trapping**  
     The `LastChanceHandler` class adds top level exception handlers that will trap all exceptions that are not trapped elsewhere. 
 2. **Logging**  
-	The `LogFile` class provides a convenient way of logging status and error messages - it is a Trace Listener, which makes it easy to access anywhere within an application.
+	The `LogFile` class provides a convenient way of logging status and error messages - it is a Trace Listener, which makes it easy to access anywhere within an application. The `InfoGatherer` class can be used to gather extra debug info from the Forms in the application.
 3. **Displaying**  
 	The `ListenerListBox` can be used to provide a display of messages within an application.
 4. **Reporting**  
