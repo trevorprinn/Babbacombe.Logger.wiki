@@ -12,3 +12,6 @@ The Babbacombe Logger is a .net 4.5 dll containing a set of classes useful for t
 	There are two classes based on `LogSender` that allow log files and other diagnostic information to be sent to support staff. `MailLogSender` sends information in zip files by email, using the user's SMTP access. If this is inconvenient, `WebLogSender` can be used instead - this sends the zip files to a website, which can be set up to store them and email them to support staff from there.  
 
 Future plans include using the Babbacombe.SockLib to provide access to Trace messages over TCP/IP.
+
+The library (including a .net 3.5 build) is available from the Babbacombe myget (nuget) feed
+https://www.myget.org/F/babbacom-feed/api/v2
