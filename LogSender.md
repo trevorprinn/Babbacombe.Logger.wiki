@@ -20,14 +20,19 @@ protected override void CollateFiles(ZipOutputStream outputStream) {
 	}
 	// Send a stream of data maintained by the application.
 	SendStream(outputStream, "AppDataStream.dat", MyApp.GetAppDataStream());
+	// Send a screenshot of the primary screen
+	SendScreenshot(outputStream);
 }
 ```
+Further files can also be added to the zip file by adding a handler to the `AddFiles` event. This event is raised after `CollateFiles` has been called, and is a convenient way to add extra information added by the user (see `FormCollectInfo` for a sample form that can be used or adapted).
+
+If a dialogue is being displayed detailing the error and allowing the user to enter further information (perhaps a `FormCollectInfo`, or something similar) it may be useful to take a screenshot before the form is displayed. In that case a `GrabScreenshot()` call could be added to the constructor of the derived `LogSender`.
 
 The collection of data and sending the zip file are started by calling the `Send()` method.
 
 If the `LogSender` is unable to send the zip file it writes it to a folder, specified by the abstract `FaultFolder` property, and any files saved there can be sent at another time by calling `SendUnsentFiles()`. The Fault Folder is maintained by the Log Sender; it will be created when required and deleted when all the files in it have eventually been sent.
 
-(A Log Sender does not save the zip to disk unless it is unable to send it. Otherwise it is written to a MemoryStream, which is used to send it).
+(A Log Sender does not save the zip to disk unless it is unable to send it. Otherwise it is written to a `MemoryStream`, which is used to send it).
 
 ## MailLogSender
 
