@@ -4,7 +4,8 @@ LogFile is the class used to manage writing messages and exceptions to log files
 
 There are two ways of using a `LogFile` object, either writing to it directly, or making it a Trace listener so that any messages written on the Trace object are written to the log. The latter way is generally more convenient, as it doesn't require a piece of code to have access to the LogFile instance to be able to carry out logging.
 
-There are 3 ways of creating a log file object.
+There are 3 ways of creating a log file object:
+
 1. Using the `LogFile()` constructor.
 2. Using the `LogFile.CreateDailyLog()` static method.
 3. Using the `LogFile.CreateRollingLog()` static method.
