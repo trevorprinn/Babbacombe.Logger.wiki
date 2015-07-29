@@ -61,6 +61,8 @@ There may be difficulties with using a MailLogSender. For example, some users ma
 
 This sends the zip file to a web site that has a suitable page set up to handle it. A sample index.php file can be found in the WebFiles folder in the source. This page receives the file, writes it to a specified location on the site, and optionally emails it as an email attachment to an address specified in the page (the email settings are near the top of the php file). The name of the zip file is stored and sent under is based on the date/time it was received at the site and the IP address it was sent from.
 
+**Note** If the sample index.php file, or something similar, is used it must be encoded as ANSI or UTF-8 without BOM. Using UTF-8 encoding will prevent it returning a 500 status if there is an error, and the Logger will think the upload has succeeded. Also, the full url must be specified in FaultReportUrl, because if the server finds the index.php file by default the script will run but it will not see that any files have been uploaded.
+
 This class is also derived from `LogSender`, and to use it a further class must be derived and various properties overridden.
 
 Property|Type|Meaning|Default
