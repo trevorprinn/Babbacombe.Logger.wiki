@@ -39,3 +39,26 @@ There are several optional parameters that can be set when a log file is created
 The `InstanceId` property can be set to identify a specific instance of an app writing to the file, if necessary. This adds the Id after the time stamp.
 
 The `DumpObject()` and static `LogFile.Dump()` methods can be used to log the values of the properties of an object. This simply calls `ToString()` on every non-null property, so for many properties that are themselves objects only the class name will be written.   
+
+## Exceptions during logging
+
+The `LogFile` code traps all unexpected exceptions that occur while logging (it could happen for example, if a log file becomes inaccessible, an invalid format string is sent to LogFile.Log, or getting a property value in a Dump causes an exception) and, in the case any occur, tries to write the exception to the Application Event Log together with the original message that should have been logged, if possible.
+
+One of the parameters required by the EventLog is the source of the error. By default, the Logger will use the name of the Entry Assembly, but this can be overridden by setting the static `LogFile.EventLogSource` property.
+
+On XP, this should be sufficient to allow the Logger to register a source if necessary and write to the Event Log. However, on Vista and later a source can only be defined by an Administrator (a program running as Administrator, rather than a user in the Administrators group). It is generally recommended that the source is registered at installation time by setting a suitable registration key. Sample C# code to do this is:
+
+```C#
+using System.Diagnostics;
+...
+if (!EventLog.SourceExists("MyApp")) EventLog.CreateEventSource("MyApp", "Application");
+``` 
+
+or PowerShell can be used:
+```
+New-EventLog -LogName Application -Source MyApp
+```
+
+In either case this has to be done using an app or shell elevated to run as Administrator.
+
+The Logger will ignore any exceptions that occur while trying to write to the Application Event Log. 
