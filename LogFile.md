@@ -26,7 +26,7 @@ logFile.IsTraceListener = true;
 LogFile.Log("Started: " + Application.ProductVersion.ToString());
 ```
 
-The `LogFile.Log` call is a convenient way of writing to Trace, and as the LogFile instance has been made a Trace listener it writes the message to the file.
+The `LogFile.Log` static call is a convenient way of writing to Trace, and as the `LogFile` instance has been made a Trace listener it writes the message to the file.
 
 There are several optional parameters that can be set when a log file is created.
 - useUtc (defaults to true)  
@@ -36,9 +36,11 @@ There are several optional parameters that can be set when a log file is created
 - autoFlush (defaults to true)  
 	If true, the output stream to the log file is flushed to disk after each message is written. Otherwise, the `Flush()` method should be called as required.
 
-The `InstanceId` property can be set to identify a specific instance of an app writing to the file, if necessary. This adds the Id after the time stamp.
+The `InstanceId` property can be set to identify a specific instance of an app writing to the file, if necessary. This adds the Id after the time stamp. Alternatively, a separate log file could be created for each instance, with the Id in the name, and this property left blank. 
 
 The `DumpObject()` and static `LogFile.Dump()` methods can be used to log the values of the properties of an object. This simply calls `ToString()` on every non-null property, so for many properties that are themselves objects only the class name will be written.   
+
+Note that if mutexes are used, the same mutex name is used for all instances of `LogFile` on the system, regardless of whether they are writing to the same log file. If several applications need to use the mutex, but are writing to different log files it may be worth parameterising the mutex name and giving each application a separate one.  
 
 ## Exceptions during logging
 
