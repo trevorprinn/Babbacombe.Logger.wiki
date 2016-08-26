@@ -16,7 +16,7 @@ lastChanceHandler.MessageLogged += (s, e) => {
 
 An example of how a form could send extra information is:
 ```C#
-public partial class MyForm : Form, IInfoGatherer {
+public partial class MyForm : Form, IInfoGathering {
 	private int _myId;
 	private string _data;
 ...
